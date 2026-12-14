@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEET 2027 High-Yield Question Bank</title>
+<meta name="description" content="Interactive NEET 2027 practice: 90 high-yield PCB questions with instant explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ece0; --card:#fbf8f1; --ink:#1c1a15; --muted:#6d6658; --line:#d8cfbb;
+  --ok:#1d7448; --okbg:#e2f0e5; --bad:#b2352a; --badbg:#f7e1dc;
+  --acc:#2b4c9a; --accsoft:#e3e8f4;
+}
+body.phy{--acc:#2b4c9a;--accsoft:#e2e7f3}
+body.chem{--acc:#1d6b58;--accsoft:#dfeee9}
+body.bio{--acc:#a3442c;--accsoft:#f4e3dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(120,100,60,.07) 31px 32px);
+  min-height:100vh;line-height:1.55;transition:background-color .3s;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.brand small{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,4.6vw,42px);line-height:1.05;letter-spacing:-.02em}
+.brand h1 em{font-style:normal;color:var(--acc);transition:color .3s}
+.total{font-family:"IBM Plex Mono",monospace;text-align:right;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:8px 14px;box-shadow:3px 3px 0 var(--ink)}
+.total b{font-size:22px;display:block;line-height:1.1}
+.total span{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font:600 14.5px "IBM Plex Sans";padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);transition:transform .12s, background .2s}
+.tab:hover{transform:translateY(-1px)}
+.tab .dot{width:9px;height:9px;border-radius:50%}
+.tab[data-s=phy] .dot{background:#2b4c9a}.tab[data-s=chem] .dot{background:#1d6b58}.tab[data-s=bio] .dot{background:#a3442c}
+.tab.on{background:var(--ink);color:var(--card)}
+.tab .cnt{font:500 12px "IBM Plex Mono";opacity:.7}
+
+.grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:24px}
+@media (max-width:520px){.card{padding:18px 15px;box-shadow:3px 3px 0 var(--ink)}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.qno{font:600 13px "IBM Plex Mono";letter-spacing:.06em}
+.qno b{color:var(--acc);font-size:17px}
+.chip{font:600 11.5px "IBM Plex Mono";letter-spacing:.06em;text-transform:uppercase;background:var(--accsoft);color:var(--acc);padding:5px 10px;border-radius:999px}
+.bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.stem{font-family:Fraunces,serif;font-weight:500;font-size:clamp(18px,2.4vw,21px);line-height:1.45;margin-bottom:18px}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:13px;background:#fff;cursor:pointer;transition:border-color .15s, transform .12s, background .2s;text-align:left;font:inherit;color:inherit;width:100%}
+.opt-row{display:flex;align-items:center;gap:14px;padding:13px 14px}
+.opt:not(.locked):hover{border-color:var(--ink);transform:translateX(3px)}
+.bub{flex:none;width:34px;height:24px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center;font:600 12px "IBM Plex Mono";transition:background .2s,color .2s,transform .2s}
+.otext{font-size:16px}
+.opt.locked{cursor:default}
+.opt.dim{opacity:.55}
+.opt.correct{border-color:var(--ok);background:var(--okbg);opacity:1}
+.opt.correct .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);opacity:1}
+.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.picked .bub{transform:scale(1.12)}
+.opt.wrong.picked{animation:shake .38s}
+.opt.correct.picked{animation:pop .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+.note{display:none;margin:0 14px 12px 62px;font-size:14px;color:#3a352c;border-left:3px solid currentColor;padding:2px 0 2px 10px}
+.opt.wrong .note{color:var(--bad)}
+.opt.correct .note{color:var(--ok)}
+.note span{color:#3a352c}
+.opt.shownote .note{display:block}
+@media (max-width:520px){.note{margin-left:14px}}
+
+.fb{margin-top:18px;border-radius:14px;padding:16px 18px;border:1.5px solid;animation:rise .35s ease}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fb h3{font-family:Fraunces,serif;font-size:20px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb h3 .mk{font:600 14px "IBM Plex Mono"}
+.fb .ans{font-weight:600;margin:6px 0 8px}
+.fb p.ex{font-size:15px}
+.fb .lab{font:600 11px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.linkbtn{background:none;border:none;font:600 13.5px "IBM Plex Sans";color:var(--acc);cursor:pointer;margin-top:10px;text-decoration:underline;text-underline-offset:3px;padding:0}
+
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{font:600 14.5px "IBM Plex Sans";border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:11px;padding:10px 18px;cursor:pointer;transition:transform .12s, box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.primary:hover:not(:disabled){box-shadow:2px 2px 0 var(--ink)}
+.hint{font:500 11.5px "IBM Plex Mono";color:var(--muted);margin-top:14px;text-align:center}
+@media (hover:none){.hint{display:none}}
+
+aside .card{padding:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff}
+.stat b{font:600 21px "IBM Plex Mono";display:block;line-height:1.15}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat.big{grid-column:span 2;border-color:var(--acc);background:var(--accsoft)}
+.stat.big b{color:var(--acc);font-size:26px}
+.ptitle{font:600 11.5px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+.pc{aspect-ratio:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;font:600 12.5px "IBM Plex Mono";cursor:pointer;color:var(--ink);transition:transform .1s}
+.pc:hover{transform:scale(1.07)}
+.pc.c{background:var(--ok);border-color:var(--ok);color:#fff}
+.pc.w{background:var(--bad);border-color:var(--bad);color:#fff}
+.pc.cur{outline:2.5px solid var(--ink);outline-offset:2px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.side-btns{display:flex;flex-direction:column;gap:8px}
+.side-btns .btn{font-size:13.5px;padding:9px 12px}
+
+.summary h2{font-family:Fraunces,serif;font-size:30px;line-height:1.15;margin-bottom:6px}
+.summary .big{font:600 44px "IBM Plex Mono";color:var(--acc)}
+.summary p{color:var(--muted);margin-bottom:14px}
+.weak{list-style:none;display:flex;flex-direction:column;gap:7px;margin:10px 0 18px}
+.weak li{display:flex;justify-content:space-between;gap:10px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:14.5px;cursor:pointer}
+.weak li:hover{border-color:var(--bad)}
+.weak li b{font:600 12px "IBM Plex Mono";color:var(--bad);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
+</style>
+</head>
+<body class="phy">
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <small>NEET UG 2027 &middot; High-yield practice</small>
+      <h1>The <em>Probable</em> Paper</h1>
+    </div>
+    <div class="total"><b id="totalMarks">0 / 360</b><span>Overall NEET marks</span></div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="grid">
+    <main class="card" id="main"></main>
+    <aside><div class="card" id="side"></div></aside>
+  </div>
+
+  <footer>Marking follows the NEET pattern: +4 for correct, &minus;1 for wrong. Progress saves on this device automatically.<br>Questions are built from the most repeated NEET concepts and the current NMC syllabus. No one can know the exact 2027 paper, so use this as practice alongside NCERT and past papers.</footer>
+</div>
+
+<script>
+const BANK = {
+phy:{name:"Physics",qs:[
+{t:"Units & Dimensions",q:"Planck's constant has the same dimensions as which quantity?",o:["Linear momentum","Angular momentum","Energy","Power"],a:1,
+e:"From E = h&nu;, h = E/&nu;, so [h] = [ML&sup2;T&#8315;&sup2;]/[T&#8315;&sup1;] = [ML&sup2;T&#8315;&sup1;]. Angular momentum L = mvr also has [ML&sup2;T&#8315;&sup1;]. Quick memory hook: Bohr's rule L = nh/2&pi; only works if h and L share dimensions.",
+w:["Linear momentum is [MLT&#8315;&sup1;]. It is missing one length factor.",null,"Energy is [ML&sup2;T&#8315;&sup2;]. h is energy multiplied by time, not energy itself.","Power is [ML&sup2;T&#8315;&sup3;], energy per unit time. h is energy times time."]},
+{t:"Projectile Motion",q:"Two balls are projected with the same speed at 30&deg; and 60&deg; to the horizontal. The ratio of their maximum heights is",o:["1 : 1","1 : 3","3 : 1","1 : &radic;3"],a:1,
+e:"H = u&sup2;sin&sup2;&theta;/2g. So H&#8321;/H&#8322; = sin&sup2;30&deg;/sin&sup2;60&deg; = (1/4)/(3/4) = 1 : 3. Trap: their RANGES are equal because 30&deg; and 60&deg; are complementary, but their heights are not.",
+w:["1 : 1 is true for the ranges at complementary angles, not the heights.",null,"Inverted. The steeper throw (60&deg;) goes higher.","This is sin30&deg;/sin60&deg;. Height depends on sin&sup2;&theta;, so you must square."]},
+{t:"Laws of Motion: Friction",q:"A 2 kg block rests on a rough horizontal floor (&mu;s = 0.5, g = 10 m/s&sup2;). A horizontal push of 5 N is applied. The friction force on the block is",o:["10 N","5 N","0 N","2.5 N"],a:1,
+e:"Limiting friction = &mu;s &times; mg = 0.5 &times; 2 &times; 10 = 10 N. The 5 N push is less than this, so the block stays at rest. Static friction is self-adjusting: it only becomes as large as needed, here exactly 5 N.",
+w:["10 N is the MAXIMUM static friction, reached only when the push is 10 N.",null,"If friction were zero, the 5 N push would accelerate the block. It stays at rest, so friction must balance the push.","Friction must exactly balance the 5 N push for the block to stay at rest."]},
+{t:"Work, Energy & Power",q:"If the kinetic energy of a body increases by 300%, its linear momentum increases by",o:["100%","300%","200%","50%"],a:0,
+e:"p = &radic;(2mK). A 300% increase means K becomes 4K, so p becomes &radic;4 = 2 times. Going from p to 2p is a 100% increase.",
+w:[null,"Momentum does not scale linearly with KE; p &prop; &radic;K.","A 200% increase means p becomes 3p, which would need K to become 9K.","p doubles, which is +100%, not +50%."]},
+{t:"Rotational Motion",q:"A solid sphere rolls without slipping on a horizontal surface. What fraction of its total kinetic energy is rotational?",o:["2/5","2/7","5/7","1/2"],a:1,
+e:"KE(rot) = &frac12;I&omega;&sup2; = &frac12;(2/5 MR&sup2;)(v/R)&sup2; = (1/5)Mv&sup2;. KE(trans) = &frac12;Mv&sup2;. Total = (7/10)Mv&sup2;. Fraction = (1/5)/(7/10) = 2/7. Shortcut: (k&sup2;/R&sup2;)/(1 + k&sup2;/R&sup2;) with k&sup2;/R&sup2; = 2/5.",
+w:["2/5 is k&sup2;/R&sup2; for a solid sphere, not the energy fraction.",null,"5/7 is the TRANSLATIONAL fraction.","1/2 is the answer for a ring (k&sup2;/R&sup2; = 1)."]},
+{t:"Gravitation",q:"Escape velocity from Earth is 11.2 km/s. For a planet with the same density as Earth but twice its radius, the escape velocity is",o:["11.2 km/s","5.6 km/s","22.4 km/s","15.8 km/s"],a:2,
+e:"ve = &radic;(2GM/R). With M = (4/3)&pi;R&sup3;&rho;, ve = R&radic;(8&pi;G&rho;/3). At fixed density ve &prop; R, so doubling R doubles ve: 22.4 km/s.",
+w:["Escape velocity does depend on radius when density is fixed.","Halving would need ve &prop; 1/R, which is not the case here.",null,"11.2 &times; &radic;2 comes from wrongly using ve &prop; &radic;R. With density fixed, mass grows as R&sup3;, so ve &prop; R."]},
+{t:"Semiconductors: Logic Gates",q:"The output of a NAND gate is fed into a NOT gate. The combination behaves as",o:["OR gate","NOR gate","AND gate","XOR gate"],a:2,
+e:"NAND gives NOT(A&middot;B). Passing it through NOT gives NOT(NOT(A&middot;B)) = A&middot;B, which is AND. Logic-gate combinations appear in NEET almost every year.",
+w:["OR needs A + B; nothing here creates a sum.","NOR is NOT(A + B). You get it from OR followed by NOT.",null,"XOR needs a mix of AND, OR and NOT; a double inversion cannot create it."]},
+{t:"Mechanical Properties of Solids",q:"Two wires of the same material have lengths in the ratio 1 : 2 and radii in the ratio 2 : 1. Under the same load, their elongations are in the ratio",o:["1 : 8","8 : 1","1 : 2","1 : 4"],a:0,
+e:"&Delta;L = FL/(AY), so with the same F and Y, &Delta;L &prop; L/r&sup2;. &Delta;L&#8321;/&Delta;L&#8322; = (L&#8321;/L&#8322;)(r&#8322;/r&#8321;)&sup2; = (1/2)(1/2)&sup2; = 1/8.",
+w:[null,"Inverted ratio.","Uses only the length ratio and ignores the area.","Uses r instead of r&sup2; for the area."]},
+{t:"Thermodynamics",q:"A Carnot engine works between 527&deg;C and 127&deg;C. Its efficiency is",o:["76%","50%","24%","100%"],a:1,
+e:"Always convert to kelvin first: T&#8321; = 800 K, T&#8322; = 400 K. &eta; = 1 &minus; T&#8322;/T&#8321; = 1 &minus; 400/800 = 0.5 = 50%.",
+w:["1 &minus; 127/527 &asymp; 76% uses Celsius. Temperatures must be in kelvin.",null,"That is 1 &minus; 0.76, a second mistake on top of using Celsius.","100% would need T&#8322; = 0 K, which the second law forbids."]},
+{t:"Kinetic Theory of Gases",q:"At the same temperature, the ratio of rms speed of hydrogen (H&#8322;) molecules to oxygen (O&#8322;) molecules is",o:["1 : 4","4 : 1","16 : 1","1 : 16"],a:1,
+e:"v(rms) = &radic;(3RT/M). At equal T, v &prop; 1/&radic;M. v(H&#8322;)/v(O&#8322;) = &radic;(32/2) = &radic;16 = 4.",
+w:["Inverted. Lighter molecules move faster.",null,"16 is the mass ratio; speed depends on its square root.","Inverted and not square-rooted."]},
+{t:"Oscillations (SHM)",q:"A particle executes SHM with amplitude A. At displacement x = A/2, what fraction of its total energy is kinetic?",o:["1/4","1/2","3/4","1/&radic;2"],a:2,
+e:"Total E = &frac12;kA&sup2;. PE at A/2 = &frac12;k(A/2)&sup2; = E/4. So KE = E &minus; E/4 = 3E/4.",
+w:["1/4 is the POTENTIAL energy fraction at A/2.","KE equals PE at x = A/&radic;2, not at A/2.",null,"Not an energy fraction here. A/&radic;2 is the position where KE = PE."]},
+{t:"Waves: Organ Pipes",q:"The fundamental frequency of an open organ pipe is f. A closed pipe of the same length has fundamental frequency",o:["f","2f","f/2","f/4"],a:2,
+e:"Open pipe: &lambda; = 2L, so f = v/2L. Closed pipe: &lambda; = 4L, so f' = v/4L = f/2.",
+w:["Different end conditions change the wavelength, so frequency changes.","A closed pipe has a LONGER fundamental wavelength (4L), so a lower frequency.",null,"f/4 would need a wavelength of 8L."]},
+{t:"Capacitors",q:"A parallel plate capacitor is charged and then disconnected from the battery. A dielectric slab of constant K fills the gap. If the initial energy was U, the new energy is",o:["KU","U/K","U","K&sup2;U"],a:1,
+e:"Disconnected means charge Q stays constant. Capacitance becomes KC. U = Q&sup2;/2C, so U' = Q&sup2;/(2KC) = U/K. If the battery were still connected (V constant), the energy would become KU instead. NEET loves this switch.",
+w:["KU is the answer when the battery stays connected (V constant).",null,"Capacitance changes, so energy must change.","No formula gives K&sup2; here."]},
+{t:"Electric Dipole",q:"An electric dipole of moment p is in a uniform field E, initially aligned with the field. The work needed to rotate it by 180&deg; is",o:["Zero","pE","2pE","pE/2"],a:2,
+e:"U = &minus;pE cos&theta;. At 0&deg;: U = &minus;pE. At 180&deg;: U = +pE. Work = &Delta;U = 2pE.",
+w:["The net FORCE is zero in a uniform field, but torque is not, so work is needed.","pE is the work for a 90&deg; rotation.",null,"pE/2 is the work for a 60&deg; rotation."]},
+{t:"Current Electricity",q:"A wire of resistance R is stretched uniformly to double its length. Its new resistance is",o:["2R","R/2","4R","R/4"],a:2,
+e:"Volume stays constant, so doubling the length halves the area. R = &rho;L/A becomes &rho;(2L)/(A/2) = 4R. Rule: when a wire is stretched, R &prop; L&sup2;.",
+w:["Forgets that the area also decreases when the wire is stretched.","Resistance increases with length.",null,"Inverted."]},
+{t:"Semiconductors: p-n Junction",q:"When a p-n junction diode is forward biased,",o:["the depletion layer widens and barrier potential increases","the depletion layer narrows and barrier potential decreases","the depletion layer is unchanged","only minority carriers cross the junction"],a:1,
+e:"In forward bias the p side goes to the + terminal. The applied field opposes the built-in field and pushes majority carriers toward the junction, so the depletion region narrows and the effective barrier drops. A large current of majority carriers flows.",
+w:["This describes REVERSE bias.",null,"The applied voltage directly changes the depletion width.","Minority carrier current dominates in reverse bias. Forward current is carried by majority carriers."]},
+{t:"Current Electricity: Combinations",q:"Three 6 &Omega; resistors: two are in parallel, and this pair is in series with the third. The equivalent resistance is",o:["18 &Omega;","2 &Omega;","9 &Omega;","4 &Omega;"],a:2,
+e:"Parallel pair: (6 &times; 6)/(6 + 6) = 3 &Omega;. Add the series 6 &Omega;: 3 + 6 = 9 &Omega;.",
+w:["That is all three in series.","That is all three in parallel.",null,"That is a series pair (12 &Omega;) in parallel with the third: the reverse arrangement."]},
+{t:"Magnetic Effects of Current",q:"A one-turn wire loop gives field B at its centre. The same wire is rewound into a 2-turn coil carrying the same current. The field at the centre becomes",o:["2B","B/2","4B","B"],a:2,
+e:"Same wire length: 2&pi;R = 2(2&pi;r), so r = R/2. B = &mu;&#8320;nI/2r. With n = 2 and r = R/2: B' = 4 &times; &mu;&#8320;I/2R = 4B. In general, rewinding into n turns gives B &prop; n&sup2;.",
+w:["Counts the extra turn but forgets that the radius halves.","The field increases, not decreases.",null,"Both n and r change, so B changes."]},
+{t:"Moving Charges in a Magnetic Field",q:"A proton and an &alpha;-particle with equal kinetic energy enter a uniform magnetic field perpendicularly. The ratio of their radii r(p) : r(&alpha;) is",o:["1 : 1","1 : 2","2 : 1","1 : &radic;2"],a:0,
+e:"r = mv/qB = &radic;(2mK)/(qB). Proton: &radic;(2mK)/e. Alpha (mass 4m, charge 2e): &radic;(8mK)/2e = &radic;(2mK)/e. Equal. Remember the set: equal KE gives 1 : 1, equal speed gives 1 : 2, equal momentum gives 2 : 1.",
+w:[null,"That is the ratio for equal SPEED.","That is the ratio for equal MOMENTUM.","Forgets that the alpha particle has double the charge."]},
+{t:"Electromagnetic Induction",q:"The magnetic flux through a coil varies as &phi; = 5t&sup2; + 3t + 2 (in Wb). The magnitude of induced emf at t = 2 s is",o:["23 V","20 V","28 V","13 V"],a:0,
+e:"|&epsilon;| = d&phi;/dt = 10t + 3. At t = 2 s: 20 + 3 = 23 V.",
+w:[null,"Forgot to differentiate the 3t term.","28 Wb is the flux itself at t = 2 s. EMF is the RATE of change of flux.","Differentiated 5t&sup2; as 5t instead of 10t."]},
+{t:"Alternating Current: LCR",q:"In a series LCR circuit at resonance, which statement is TRUE?",o:["Impedance is maximum","Current lags voltage by 90&deg;","Power factor is 1","Voltage across L is zero"],a:2,
+e:"At resonance X(L) = X(C), so Z = R (minimum), current is maximum and in phase with the voltage. Power factor cos&phi; = R/Z = 1. V(L) and V(C) are equal and opposite, not zero, and can even exceed the source voltage.",
+w:["Impedance is MINIMUM (= R) at series resonance.","Current is in phase with voltage at resonance.",null,"V(L) is not zero; it cancels V(C)."]},
+{t:"Alternating Current: Transformer",q:"An ideal transformer has N(p) : N(s) = 1 : 10. Input is 220 V AC at 5 A. The output current is",o:["50 A","0.5 A","5 A","2200 A"],a:1,
+e:"V(s) = 220 &times; 10 = 2200 V. Ideal transformer: V(p)I(p) = V(s)I(s), so I(s) = (220 &times; 5)/2200 = 0.5 A. Stepping voltage up steps current down.",
+w:["That steps current up. A step-up transformer steps current DOWN.",null,"Current must change when voltage changes, to conserve power.","2200 is the output voltage, not the current."]},
+{t:"Electromagnetic Waves",q:"In an electromagnetic wave in vacuum, the peak magnetic field is 2 &times; 10&#8315;&#8312; T. The peak electric field is",o:["6 V/m","6 &times; 10&#8315;&#8312; V/m","6.7 &times; 10&#8315;&sup1;&#8311; V/m","60 V/m"],a:0,
+e:"E&#8320; = cB&#8320; = (3 &times; 10&#8312;)(2 &times; 10&#8315;&#8312;) = 6 V/m.",
+w:[null,"The 10&#8312; from c cancels the 10&#8315;&#8312;. Powers of ten were not combined.","Divided by c instead of multiplying.","Off by a factor of 10. Recheck the powers of ten."]},
+{t:"Ray Optics: Lenses",q:"A convex lens (f = 20 cm) and a concave lens (f = 40 cm) are placed in contact. The power of the combination is",o:["+2.5 D","&minus;2.5 D","+7.5 D","+5 D"],a:0,
+e:"With f in cm, P = 100/f. P&#8321; = +5 D, P&#8322; = 100/(&minus;40) = &minus;2.5 D. In contact: P = +5 &minus; 2.5 = +2.5 D (converging, f = 40 cm).",
+w:[null,"Sign error. The convex lens is stronger, so the combination converges.","Added magnitudes. A concave lens has NEGATIVE power.","That is the convex lens alone."]},
+{t:"Ray Optics: Total Internal Reflection",q:"The critical angle for a medium of refractive index &radic;2 (relative to air) is",o:["30&deg;","45&deg;","60&deg;","90&deg;"],a:1,
+e:"sin C = 1/n = 1/&radic;2, so C = 45&deg;. Light inside this medium striking the surface at more than 45&deg; is totally internally reflected.",
+w:["sin 30&deg; = 1/2 corresponds to n = 2.",null,"sin 60&deg; = &radic;3/2 corresponds to n &asymp; 1.15.","C = 90&deg; only when n = 1, i.e. no denser medium."]},
+{t:"Wave Optics: YDSE",q:"In Young's double slit experiment the fringe width in air is &beta;. If the whole apparatus is immersed in water (n = 4/3), the fringe width becomes",o:["4&beta;/3","3&beta;/4","&beta;","&beta;/3"],a:1,
+e:"&beta; = &lambda;D/d. In water &lambda;' = &lambda;/n, so &beta;' = &beta;/n = 3&beta;/4. Fringes move closer.",
+w:["Wavelength decreases in a denser medium, so fringes shrink, not grow.",null,"Wavelength changes in water, so &beta; changes.","Divide by n = 4/3, not by 3."]},
+{t:"Dual Nature: Photoelectric Effect",q:"In a photoelectric experiment, light intensity is doubled at the same frequency. Then",o:["stopping potential doubles","saturation current doubles, stopping potential is unchanged","both double","maximum kinetic energy of electrons doubles"],a:1,
+e:"Intensity = number of photons per second. More photons give more electrons, so saturation current doubles. Energy per photon (h&nu;) is unchanged, so maximum KE and stopping potential stay the same. Stopping potential depends only on frequency and work function.",
+w:["Stopping potential depends on frequency, not intensity.",null,"Only the current changes.","KE(max) = h&nu; &minus; &phi;, independent of intensity."]},
+{t:"Dual Nature: de Broglie",q:"The de Broglie wavelength of an electron accelerated from rest through 100 V is approximately",o:["1.227 &Aring;","12.27 &Aring;","0.1227 &Aring;","122.7 &Aring;"],a:0,
+e:"&lambda; = 12.27/&radic;V &Aring; = 12.27/10 = 1.227 &Aring; (about 0.123 nm).",
+w:[null,"Forgot to divide by &radic;V = 10.","Divided by V instead of &radic;V.","Wavelength decreases with voltage; this goes the wrong way."]},
+{t:"Atoms: Hydrogen Spectrum",q:"The ratio of the longest wavelength in the Lyman series to the longest wavelength in the Balmer series of hydrogen is",o:["5 : 27","27 : 5","3 : 4","4 : 9"],a:0,
+e:"Longest wavelength = smallest energy jump. Lyman (2 &rarr; 1): 1/&lambda; &prop; 1 &minus; 1/4 = 3/4. Balmer (3 &rarr; 2): 1/&lambda; &prop; 1/4 &minus; 1/9 = 5/36. &lambda;(L)/&lambda;(B) = (5/36)/(3/4) = 5/27.",
+w:[null,"Inverted. Lyman lines (UV) are SHORTER than Balmer lines (visible).","That is only the Lyman term. You must divide by the Balmer term.","No valid step gives this ratio."]},
+{t:"Nuclei: Radioactive Decay",q:"A radioactive sample has a half-life of 10 days. The fraction of the sample that has DECAYED after 30 days is",o:["1/8","7/8","3/4","1/3"],a:1,
+e:"30 days = 3 half-lives. Remaining = (1/2)&sup3; = 1/8. Decayed = 1 &minus; 1/8 = 7/8. 'Decayed' versus 'remaining' is the most common trap here.",
+w:["1/8 is what REMAINS, not what decayed.",null,"That is after 2 half-lives (20 days).","Decay is exponential, not linear in time."]}
+]},
+chem:{name:"Chemistry",qs:[
+{t:"Mole Concept",q:"The mass of oxygen required for complete combustion of 1 mole of methane is",o:["32 g","64 g","16 g","128 g"],a:1,
+e:"CH&#8324; + 2O&#8322; &rarr; CO&#8322; + 2H&#8322;O. 1 mol CH&#8324; needs 2 mol O&#8322; = 2 &times; 32 = 64 g.",
+w:["That is only 1 mol of O&#8322;; the balanced equation needs 2.",null,"That is the mass of 1 mol of CH&#8324;.","Doubled twice. Only 2 mol O&#8322; is needed."]},
+{t:"Atomic Structure: Nodes",q:"The number of radial nodes in a 3p orbital is",o:["0","1","2","3"],a:1,
+e:"Radial nodes = n &minus; l &minus; 1. For 3p: n = 3, l = 1, so 3 &minus; 1 &minus; 1 = 1. Angular nodes = l = 1. Total nodes = n &minus; 1 = 2.",
+w:["Zero radial nodes is true for 2p, 3d and 4f.",null,"2 is the TOTAL number of nodes (radial + angular).","3 is n, not a node count."]},
+{t:"Atomic Structure: Quantum Numbers",q:"The maximum number of electrons with n = 4 and m(l) = 0 is",o:["4","8","2","16"],a:1,
+e:"For n = 4, l can be 0, 1, 2, 3. Each value of l has exactly one orbital with m(l) = 0, giving 4 orbitals. Each holds 2 electrons: 8 electrons.",
+w:["4 is the number of ORBITALS, not electrons.",null,"Counts only one orbital.","16 is the total number of orbitals in n = 4 (n&sup2;)."]},
+{t:"Periodic Properties",q:"The correct order of first ionisation enthalpy is",o:["B &lt; C &lt; N &lt; O","B &lt; C &lt; O &lt; N","C &lt; B &lt; O &lt; N","O &lt; N &lt; C &lt; B"],a:1,
+e:"IE rises across a period with two exceptions: Be &gt; B and N &gt; O. Nitrogen's half-filled 2p&sup3; is extra stable, while oxygen's paired 2p electron is easier to remove. Values (kJ/mol): B 801 &lt; C 1086 &lt; O 1314 &lt; N 1402.",
+w:["Ignores the N &gt; O exception from nitrogen's half-filled 2p.",null,"C has higher IE than B: more nuclear charge, same shell.","Completely reversed."]},
+{t:"Chemical Bonding: VSEPR",q:"The hybridisation and shape of XeF&#8324; are",o:["sp&sup3;, tetrahedral","sp&sup3;d, see-saw","sp&sup3;d&sup2;, square planar","sp&sup3;d&sup2;, octahedral"],a:2,
+e:"Xe has 8 valence electrons: 4 bond with F, leaving 2 lone pairs. Steric number = 6, so sp&sup3;d&sup2;. The electron geometry is octahedral, but the two lone pairs sit opposite each other, so the molecular SHAPE is square planar.",
+w:["Counts only the 4 bonding pairs and ignores 2 lone pairs.","That is SF&#8324; (4 bonds, 1 lone pair).",null,"Octahedral is the electron-pair geometry. Shape ignores lone pairs."]},
+{t:"Chemical Bonding: MOT",q:"Which species has the highest bond order?",o:["O&#8322;&#8314;","O&#8322;","O&#8322;&#8315;","O&#8322;&sup2;&#8315;"],a:0,
+e:"Bond order = (N(b) &minus; N(a))/2. O&#8322; = 2. Removing an electron from an antibonding &pi;* orbital raises it: O&#8322;&#8314; = 2.5. Adding electrons to &pi;* lowers it: O&#8322;&#8315; = 1.5, O&#8322;&sup2;&#8315; = 1. Higher bond order means a shorter, stronger bond.",
+w:[null,"O&#8322; has bond order 2; O&#8322;&#8314; has 2.5.","1.5: the extra electron enters an antibonding orbital.","1: the lowest of the four."]},
+{t:"Chemical Bonding: Dipole Moment",q:"Which molecule has zero dipole moment?",o:["NH&#8323;","BF&#8323;","H&#8322;O","CHCl&#8323;"],a:1,
+e:"BF&#8323; is trigonal planar with three identical B-F bonds at 120&deg;, so the bond dipoles cancel. NH&#8323; (pyramidal) and H&#8322;O (bent) have lone pairs making them asymmetric; CHCl&#8323; has unequal bonds.",
+w:["Pyramidal with a lone pair; net dipole about 1.47 D.",null,"Bent shape; large dipole.","C-H and C-Cl dipoles differ, so they do not cancel."]},
+{t:"Thermodynamics: Spontaneity",q:"A reaction is spontaneous at ALL temperatures when",o:["&Delta;H &gt; 0, &Delta;S &gt; 0","&Delta;H &lt; 0, &Delta;S &gt; 0","&Delta;H &lt; 0, &Delta;S &lt; 0","&Delta;H &gt; 0, &Delta;S &lt; 0"],a:1,
+e:"&Delta;G = &Delta;H &minus; T&Delta;S. With &Delta;H negative and &Delta;S positive, both terms make &Delta;G negative at every temperature.",
+w:["Spontaneous only at HIGH temperature.",null,"Spontaneous only at LOW temperature.","Never spontaneous: &Delta;G is always positive."]},
+{t:"Chemical Equilibrium",q:"For which reaction is Kp = Kc?",o:["N&#8322; + 3H&#8322; &#8652; 2NH&#8323;","PCl&#8325; &#8652; PCl&#8323; + Cl&#8322;","H&#8322; + I&#8322; &#8652; 2HI","2SO&#8322; + O&#8322; &#8652; 2SO&#8323;"],a:2,
+e:"Kp = Kc(RT)^&Delta;n, where &Delta;n = gaseous moles of products minus reactants. Kp = Kc only when &Delta;n = 0. For H&#8322; + I&#8322; &#8652; 2HI, &Delta;n = 2 &minus; 2 = 0.",
+w:["&Delta;n = 2 &minus; 4 = &minus;2.","&Delta;n = 2 &minus; 1 = +1.",null,"&Delta;n = 2 &minus; 3 = &minus;1."]},
+{t:"Ionic Equilibrium: pH",q:"The pH of a 10&#8315;&#8312; M HCl solution is",o:["8","7","about 6.98","6"],a:2,
+e:"An acid can never give a pH above 7. At such low concentration, water's own H&#8314; (about 10&#8315;&#8311; M) matters. Total [H&#8314;] &asymp; 1.05 &times; 10&#8315;&#8311; M, so pH &asymp; 6.98: slightly acidic.",
+w:["An acid solution cannot be basic. This ignores the H&#8314; from water.","Ignores the acid's H&#8314;. The solution is slightly acidic.",null,"That would need [H&#8314;] = 10&#8315;&#8310; M, ten times too much."]},
+{t:"Biomolecules: Carbohydrates",q:"Sucrose is a non-reducing sugar because",o:["it has no hydroxyl groups","the reducing (anomeric) carbons of glucose and fructose are both used in the glycosidic bond","it is a polysaccharide","it contains only fructose units"],a:1,
+e:"In sucrose, C1 of &alpha;-D-glucose links to C2 of &beta;-D-fructose. Both anomeric carbons are locked in this bond, so no free aldehyde or ketone group can form. Maltose and lactose keep one free anomeric carbon, so they are reducing sugars.",
+w:["Sucrose has eight -OH groups.",null,"Sucrose is a disaccharide.","Sucrose is glucose + fructose."]},
+{t:"Electrochemistry: Cell EMF",q:"Given E&deg;(Zn&sup2;&#8314;/Zn) = &minus;0.76 V and E&deg;(Cu&sup2;&#8314;/Cu) = +0.34 V, the standard EMF of the Daniell cell is",o:["0.42 V","1.10 V","&minus;1.10 V","0.76 V"],a:1,
+e:"E&deg;(cell) = E&deg;(cathode) &minus; E&deg;(anode) = 0.34 &minus; (&minus;0.76) = 1.10 V. Zinc (more negative) is the anode.",
+w:["Mind the sign: 0.34 &minus; (&minus;0.76), not 0.76 &minus; 0.34.",null,"Electrodes reversed. A working galvanic cell has positive EMF.","That is just the zinc potential."]},
+{t:"Electrochemistry: Faraday's Laws",q:"The charge needed to deposit 1 mole of aluminium from Al&sup3;&#8314; is",o:["1 F","2 F","3 F","27 F"],a:2,
+e:"Al&sup3;&#8314; + 3e&#8315; &rarr; Al. 1 mol Al needs 3 mol electrons = 3 F (about 2.9 &times; 10&#8309; C).",
+w:["Only for a +1 ion like Ag&#8314;.","Only for a +2 ion like Cu&sup2;&#8314;.",null,"27 is the molar mass of Al, not a charge."]},
+{t:"Chemical Kinetics: First Order",q:"A first-order reaction has a half-life of 20 min. The time for 75% completion is",o:["20 min","40 min","60 min","80 min"],a:1,
+e:"After one half-life 50% remains; after two, 25% remains, meaning 75% is complete. 2 &times; 20 = 40 min. For first order, t(75%) = 2 &times; t(1/2) and t(87.5%) = 3 &times; t(1/2).",
+w:["That is only 50% completion.",null,"That is 87.5% completion (3 half-lives).","Decay is not linear."]},
+{t:"Chemical Kinetics: Rate Constant",q:"The unit of rate constant for a zero-order reaction is",o:["s&#8315;&sup1;","mol L&#8315;&sup1; s&#8315;&sup1;","L mol&#8315;&sup1; s&#8315;&sup1;","L&sup2; mol&#8315;&sup2; s&#8315;&sup1;"],a:1,
+e:"General unit of k = (mol L&#8315;&sup1;)^(1&minus;n) s&#8315;&sup1;. For n = 0 this is mol L&#8315;&sup1; s&#8315;&sup1;, the same as the rate itself.",
+w:["First order.",null,"Second order.","Third order."]},
+{t:"Solutions: Colligative Properties",q:"Assuming complete dissociation, the van't Hoff factor of K&#8324;[Fe(CN)&#8326;] is",o:["4","5","10","11"],a:1,
+e:"K&#8324;[Fe(CN)&#8326;] &rarr; 4K&#8314; + [Fe(CN)&#8326;]&#8308;&#8315;. The complex ion stays intact. Total particles = 5, so i = 5.",
+w:["Forgot to count the complex anion.",null,"Wrongly broke up the complex ion.","Counted every group (4 K + Fe + 6 CN). The complex ion does not dissociate."]},
+{t:"Solutions: Raoult's Law",q:"Which mixture shows NEGATIVE deviation from Raoult's law?",o:["Ethanol + acetone","Chloroform + acetone","n-hexane + n-heptane","Carbon disulphide + acetone"],a:1,
+e:"Chloroform's H forms a hydrogen bond with acetone's C=O oxygen. A-B attractions are stronger than A-A and B-B, so vapour pressure falls below the ideal value. Such mixtures form maximum-boiling azeotropes.",
+w:["Positive deviation: acetone breaks up ethanol's hydrogen bonds.",null,"Nearly ideal: very similar molecules.","Positive deviation (an NCERT example)."]},
+{t:"Redox: Oxidation Number",q:"The oxidation state of sulphur in peroxodisulphuric acid (H&#8322;S&#8322;O&#8328;) is",o:["+7","+6","+5","+8"],a:1,
+e:"H&#8322;S&#8322;O&#8328; has one O-O (peroxide) bond. Those 2 O atoms are &minus;1 each; the other 6 are &minus;2. 2(+1) + 2x + 6(&minus;2) + 2(&minus;1) = 0 gives x = +6. Assuming all O are &minus;2 gives +7, which is impossible: S has only 6 valence electrons.",
+w:["Ignores the peroxide linkage. S cannot exceed +6.",null,"No valid arithmetic gives +5.","Impossible for sulphur."]},
+{t:"p-Block: Oxoacids",q:"The strongest acid among the following is",o:["HClO","HClO&#8322;","HClO&#8323;","HClO&#8324;"],a:3,
+e:"More oxygen on Cl means a higher oxidation state (+7 in HClO&#8324;) and more resonance stabilisation of the conjugate base: ClO&#8324;&#8315; spreads its charge over 4 O atoms. A more stable conjugate base means a stronger acid.",
+w:["Weakest: Cl at +1, ClO&#8315; poorly stabilised.","Cl at +3: weaker than HClO&#8324;.","Cl at +5: strong, but HClO&#8324; is stronger.",null]},
+{t:"p-Block: Phosphorus Oxoacids",q:"The basicity of phosphorous acid (H&#8323;PO&#8323;) is",o:["1","2","3","0"],a:1,
+e:"Structure: one P=O, one P-H and two P-OH. Only H attached to O is ionisable, so H&#8323;PO&#8323; is dibasic. The P-H bond also makes it a reducing agent.",
+w:["That is H&#8323;PO&#8322; (hypophosphorous acid, one P-OH).",null,"That is H&#8323;PO&#8324;. Here one H sits on P, not on O.","It does have ionisable -OH groups."]},
+{t:"d-Block: Magnetic Moment",q:"The spin-only magnetic moment of Mn&sup2;&#8314; (Z = 25) is",o:["3.87 BM","4.90 BM","5.92 BM","2.83 BM"],a:2,
+e:"Mn: [Ar]3d&#8309;4s&sup2;. Mn&sup2;&#8314; loses the two 4s electrons, leaving 3d&#8309; with 5 unpaired electrons. &mu; = &radic;(n(n+2)) = &radic;35 &asymp; 5.92 BM.",
+w:["n = 3 (e.g. Cr&sup3;&#8314;).","n = 4 (e.g. Fe&sup2;&#8314;). Electrons leave 4s first, not 3d.",null,"n = 2 (e.g. Ni&sup2;&#8314;)."]},
+{t:"d & f-Block: Lanthanoid Contraction",q:"Zr and Hf have almost identical atomic radii mainly because of",o:["the inert pair effect","lanthanoid contraction","the diagonal relationship","the same number of valence electrons"],a:1,
+e:"Between Zr (4d) and Hf (5d) come the 14 lanthanoids. Their 4f electrons shield poorly, so the size shrinks steadily and cancels the expected increase from a new shell. Zr &asymp; 160 pm, Hf &asymp; 159 pm.",
+w:["The inert pair effect concerns heavy p-block elements (Tl, Pb, Bi) preferring lower oxidation states.",null,"The diagonal relationship links pairs like Li-Mg and Be-Al.","Same valence electrons explain similar group chemistry, not identical size across a new shell."]},
+{t:"Coordination Compounds: Isomerism",q:"The number of geometrical isomers of [Co(NH&#8323;)&#8324;Cl&#8322;]&#8314; is",o:["1","2","3","4"],a:1,
+e:"Octahedral MA&#8324;B&#8322;: the two Cl can be adjacent (cis, 90&deg;) or opposite (trans, 180&deg;), so 2 geometrical isomers. Neither is optically active, because both have a plane of symmetry.",
+w:["Octahedral MA&#8324;B&#8322; does show cis/trans isomerism.",null,"No third arrangement exists for MA&#8324;B&#8322;.","Overcounted: only cis and trans."]},
+{t:"Coordination Compounds: VBT",q:"Which nickel complex is diamagnetic?",o:["[NiCl&#8324;]&sup2;&#8315;","[Ni(CN)&#8324;]&sup2;&#8315;","[Ni(H&#8322;O)&#8326;]&sup2;&#8314;","[Ni(NH&#8323;)&#8326;]&sup2;&#8314;"],a:1,
+e:"Ni&sup2;&#8314; is d&#8312;. CN&#8315; is a strong-field ligand that pairs up the electrons and frees one 3d orbital: dsp&sup2;, square planar, zero unpaired electrons. With Cl&#8315;, H&#8322;O or NH&#8323;, two unpaired electrons remain, so those are paramagnetic.",
+w:["Cl&#8315; is weak field: sp&sup3; tetrahedral, 2 unpaired electrons.",null,"Octahedral d&#8312; always keeps 2 unpaired electrons in the e(g) set.","Octahedral d&#8312;: 2 unpaired electrons."]},
+{t:"GOC: Carbocation Stability",q:"The most stable carbocation is",o:["(CH&#8323;)&#8323;C&#8314;","C&#8326;H&#8325;CH&#8322;&#8314;","(C&#8326;H&#8325;)&#8323;C&#8314;","CH&#8323;&#8314;"],a:2,
+e:"Each phenyl ring delocalises the positive charge by resonance. The triphenylmethyl cation spreads it over three rings, which beats hyperconjugation in tert-butyl and single-ring resonance in benzyl.",
+w:["Stabilised by 9 hyperconjugative structures, but resonance over three rings is stronger.","One ring of resonance; triphenylmethyl has three.",null,"Least stable: no stabilising groups at all."]},
+{t:"GOC: Inductive Effect",q:"The strongest acid among the following is",o:["CH&#8323;COOH","ClCH&#8322;COOH","Cl&#8322;CHCOOH","Cl&#8323;CCOOH"],a:3,
+e:"Cl withdraws electrons (&minus;I effect), stabilising the carboxylate anion. Three Cl atoms give the most stabilisation, so trichloroacetic acid (pKa &asymp; 0.7) is the strongest.",
+w:["No &minus;I group: the weakest (pKa 4.76).","One Cl: pKa 2.86.","Two Cl: pKa 1.29. Three Cl is stronger still.",null]},
+{t:"Hydrocarbons: Peroxide Effect",q:"Propene reacts with HBr in the presence of benzoyl peroxide to give mainly",o:["2-bromopropane","1-bromopropane","1,2-dibromopropane","propane"],a:1,
+e:"Peroxide (Kharasch) effect: the mechanism becomes free radical. Br&bull; adds to the terminal carbon to give the more stable secondary radical, so Br ends up on C1: the anti-Markovnikov product. This works only with HBr, not HCl or HI.",
+w:["Markovnikov product, formed WITHOUT peroxide.",null,"Needs Br&#8322;, not HBr.","Needs H&#8322; with a catalyst."]},
+{t:"Alcohols: Lucas Test",q:"With Lucas reagent (conc. HCl + anhydrous ZnCl&#8322;), which alcohol gives turbidity immediately at room temperature?",o:["Primary","Secondary","Tertiary","All react at the same rate"],a:2,
+e:"The reaction goes through a carbocation (SN1). Tertiary carbocations are the most stable and form fastest, so the insoluble alkyl chloride appears at once. Secondary: about 5 minutes. Primary: no turbidity at room temperature.",
+w:["No turbidity at room temperature: the slowest.","Turbidity after about 5 minutes.",null,"Rates differ with carbocation stability."]},
+{t:"Aldehydes: Cannizzaro Reaction",q:"Which compound undergoes the Cannizzaro reaction?",o:["Acetaldehyde","Propanal","Benzaldehyde","Acetone"],a:2,
+e:"Cannizzaro needs an aldehyde with NO &alpha;-hydrogen. Benzaldehyde (C&#8326;H&#8325;CHO) has none, so with concentrated NaOH it disproportionates into benzyl alcohol and sodium benzoate. Aldehydes with &alpha;-H undergo aldol condensation instead.",
+w:["Has 3 &alpha;-H: gives aldol condensation.","Has &alpha;-H: gives aldol condensation.",null,"A ketone with &alpha;-H: gives aldol, not Cannizzaro."]},
+{t:"Amines: Basicity",q:"In aqueous solution, the strongest base among these is",o:["NH&#8323;","CH&#8323;NH&#8322;","(CH&#8323;)&#8322;NH","(CH&#8323;)&#8323;N"],a:2,
+e:"Basicity in water balances the +I effect, hydrogen-bond solvation of the ammonium ion, and steric crowding. For methyl amines: (CH&#8323;)&#8322;NH &gt; CH&#8323;NH&#8322; &gt; (CH&#8323;)&#8323;N &gt; NH&#8323;. Tertiary loses because its cation has only one N-H for solvation. In the gas phase, tertiary would be strongest.",
+w:["Weakest: no +I alkyl groups.","Fewer +I groups than dimethylamine.",null,"Its cation is poorly solvated (one N-H) and crowded."]}
+]},
+bio:{name:"Biology",qs:[
+{t:"Cell: The Unit of Life",q:"Which cell organelle is NOT bound by a membrane?",o:["Lysosome","Ribosome","Mitochondrion","Golgi apparatus"],a:1,
+e:"Ribosomes are made of rRNA and protein with no membrane, which is why prokaryotes have them too. Centrioles and the nucleolus are also non-membranous.",
+w:["Single membrane.",null,"Double membrane.","Single-membrane stacked cisternae."]},
+{t:"Cell Cycle: Meiosis",q:"Crossing over between homologous chromosomes occurs during",o:["Leptotene","Zygotene","Pachytene","Diplotene"],a:2,
+e:"Prophase I: Leptotene (condensation) &rarr; Zygotene (synapsis, synaptonemal complex forms) &rarr; Pachytene (recombination nodules, crossing over by recombinase) &rarr; Diplotene (complex dissolves, chiasmata visible) &rarr; Diakinesis (terminalisation).",
+w:["Chromosomes just begin to condense.","Synapsis (pairing) happens here, not crossing over.",null,"Chiasmata become VISIBLE here, but crossing over has already happened."]},
+{t:"Cell Cycle: Mitosis",q:"Onion root tip cells have 2n = 16. The number of chromatids in a cell at metaphase of mitosis is",o:["16","32","8","64"],a:1,
+e:"DNA replicates in S phase, so each of the 16 chromosomes has 2 sister chromatids at metaphase: 16 &times; 2 = 32. The chromosome number stays 16 until anaphase separates the chromatids.",
+w:["That is the chromosome count, not the chromatid count.",null,"That is the haploid number. Mitosis does not halve chromosomes.","Doubled twice."]},
+{t:"Biomolecules: Enzymes",q:"Malonate competitively inhibits which enzyme?",o:["Succinic dehydrogenase","Hexokinase","Amylase","Pepsin"],a:0,
+e:"Malonate closely resembles succinate, so it competes for the active site of succinic dehydrogenase (a Krebs cycle enzyme). Competitive inhibition can be overcome by raising substrate concentration.",
+w:[null,"Malonate does not resemble glucose.","A starch-digesting enzyme with an unrelated substrate.","A protease with an unrelated substrate."]},
+{t:"Plant Kingdom",q:"In which plant group is the main plant body a haploid gametophyte?",o:["Pteridophytes","Gymnosperms","Bryophytes","Angiosperms"],a:2,
+e:"In bryophytes (mosses, liverworts), the dominant independent plant is the haploid gametophyte. The diploid sporophyte is small and depends on it. From pteridophytes onward, the sporophyte is dominant.",
+w:["The sporophyte is dominant; the gametophyte (prothallus) is small.","The sporophyte is dominant; the gametophyte is highly reduced.",null,"The sporophyte is dominant; the gametophyte is only a few cells."]},
+{t:"Animal Kingdom",q:"Which phylum is pseudocoelomate?",o:["Annelida","Aschelminthes","Arthropoda","Platyhelminthes"],a:1,
+e:"In Aschelminthes (roundworms such as Ascaris), the body cavity is not lined by mesoderm; mesoderm lies as scattered pouches between ectoderm and endoderm. Platyhelminthes are acoelomate; annelids and arthropods are true coelomates.",
+w:["True coelomate.",null,"True coelomate.","Acoelomate: no body cavity at all."]},
+{t:"Morphology of Flowering Plants",q:"Placentation in Dianthus and Primrose is",o:["Axile","Parietal","Free central","Marginal"],a:2,
+e:"In free central placentation, ovules sit on a central axis and septa are absent. Axile: china rose, tomato, lemon. Parietal: mustard, Argemone. Marginal: pea. Basal: sunflower, marigold.",
+w:["Tomato, lemon, china rose.","Mustard, Argemone.",null,"Pea (legumes)."]},
+{t:"Anatomy of Flowering Plants",q:"Bulliform cells are found in",o:["Dicot leaves","Monocot (grass) leaves","Dicot stems","Roots"],a:1,
+e:"Bulliform cells are large, empty, colourless cells in the upper (adaxial) epidermis of grass leaves. When water-stressed they lose turgor and the leaf rolls inward, reducing water loss.",
+w:["Not present in dicot leaves.",null,"Stems lack them.","Roots lack them."]},
+{t:"Photosynthesis: C4 Pathway",q:"The first stable product of CO&#8322; fixation in C&#8324; plants is",o:["3-phosphoglyceric acid (PGA)","Oxaloacetic acid (OAA)","Malic acid","Phosphoenolpyruvate (PEP)"],a:1,
+e:"In mesophyll cells, PEP carboxylase fixes CO&#8322; onto PEP (3C) to form oxaloacetic acid (4C), the first stable product, hence 'C&#8324;'. In C&#8323; plants the first stable product is 3-PGA.",
+w:["First stable product in C&#8323; plants.",null,"Formed FROM OAA and shuttled to the bundle sheath; not the first.","PEP is the primary CO&#8322; ACCEPTOR, not a product."]},
+{t:"Photosynthesis: Light Reaction",q:"Splitting of water (photolysis) is associated with",o:["Photosystem I","Photosystem II","Cytochrome b6f complex","ATP synthase"],a:1,
+e:"The water-splitting complex lies on the inner (lumen) side of the thylakoid membrane and is linked to PS II (P680). It replaces electrons lost by PS II, releasing O&#8322; and H&#8314;.",
+w:["PS I receives electrons from PS II via the transport chain, not from water.",null,"Transfers electrons and pumps H&#8314;; does not split water.","Makes ATP using the H&#8314; gradient."]},
+{t:"Respiration in Plants",q:"The respiratory quotient (RQ) when tripalmitin (a fat) is the substrate is about",o:["1.0","0.7","More than 1","0"],a:1,
+e:"RQ = CO&#8322; evolved / O&#8322; consumed. 2C&#8325;&#8321;H&#8329;&#8328;O&#8326; + 145 O&#8322; &rarr; 102 CO&#8322; + 98 H&#8322;O + energy. RQ = 102/145 &asymp; 0.7. Fats are oxygen-poor and need more O&#8322;. Carbohydrates: 1. Organic acids: more than 1. Proteins: about 0.9.",
+w:["RQ of carbohydrates.",null,"RQ of organic acids (e.g. malic acid).","Zero would mean no CO&#8322; is released."]},
+{t:"Plant Growth Regulators",q:"Bolting (sudden internode elongation before flowering) in rosette plants like cabbage is promoted by",o:["Auxin","Gibberellin","Cytokinin","Abscisic acid"],a:1,
+e:"Gibberellins cause stem elongation; spraying GA on rosette plants causes bolting. GAs also increase sugarcane yield and speed up malting.",
+w:["Auxins cause apical dominance and rooting, not bolting.",null,"Promote cell division and delay senescence.","A growth inhibitor: dormancy, stomatal closure."]},
+{t:"Breathing & Exchange of Gases",q:"What percentage of CO&#8322; is transported in blood as bicarbonate?",o:["About 20-25%","About 70%","About 7%","About 97%"],a:1,
+e:"About 70% travels as bicarbonate (formed by carbonic anhydrase in RBCs), 20-25% as carbaminohaemoglobin, and about 7% dissolved in plasma. For O&#8322;: 97% as oxyhaemoglobin, 3% dissolved.",
+w:["That is the carbaminohaemoglobin share.",null,"That is the dissolved-in-plasma share.","That is O&#8322; carried as oxyhaemoglobin."]},
+{t:"Body Fluids & Circulation",q:"In a standard ECG, the QRS complex represents",o:["Atrial depolarisation","Ventricular depolarisation","Ventricular repolarisation","Atrial repolarisation"],a:1,
+e:"P wave: atrial depolarisation. QRS: ventricular depolarisation (starts ventricular contraction). T wave: ventricular repolarisation. Counting QRS complexes per minute gives heart rate.",
+w:["That is the P wave.",null,"That is the T wave.","Hidden within QRS; not shown as a separate wave."]},
+{t:"Excretory Products",q:"Maximum reabsorption of glomerular filtrate takes place in the",o:["Loop of Henle","Proximal convoluted tubule","Distal convoluted tubule","Collecting duct"],a:1,
+e:"The PCT, lined with brush-border epithelium, reabsorbs nearly all nutrients and 70-80% of electrolytes and water. The other segments fine-tune what remains.",
+w:["Mainly builds the medullary concentration gradient.",null,"Conditional reabsorption of Na&#8314; and water: a smaller share.","Final adjustment under ADH: a smaller share."]},
+{t:"Locomotion & Movement",q:"During muscle contraction, which part of the sarcomere does NOT change in length?",o:["I band","H zone","A band","Sarcomere"],a:2,
+e:"Thin (actin) filaments slide over thick (myosin) filaments. The A band equals the length of the myosin filaments, which do not shorten, so it stays constant. The I band and H zone shrink and the sarcomere shortens.",
+w:["Shortens as actin slides inward.","Shrinks or disappears.",null,"Shortens as the Z lines come closer."]},
+{t:"Neural Control",q:"The sodium-potassium pump maintains the resting potential by transporting",o:["3 Na&#8314; in, 2 K&#8314; out","3 Na&#8314; out, 2 K&#8314; in","2 Na&#8314; out, 3 K&#8314; in","1 Na&#8314; out, 1 K&#8314; in"],a:1,
+e:"For each ATP, the pump moves 3 Na&#8314; out and 2 K&#8314; in. This keeps Na&#8314; high outside and K&#8314; high inside, leaving the inside of the membrane negative.",
+w:["Direction reversed.",null,"Numbers swapped.","The ratio is 3 : 2, not 1 : 1."]},
+{t:"Chemical Coordination",q:"Diabetes insipidus is caused by deficiency of",o:["Insulin","ADH (vasopressin)","Thyroxine","Aldosterone"],a:1,
+e:"ADH, made in the hypothalamus and released from the posterior pituitary, increases water reabsorption in the DCT and collecting duct. Its lack causes large volumes of dilute urine. 'Insipidus' means tasteless, as opposed to sugary urine in diabetes mellitus.",
+w:["Its lack causes diabetes MELLITUS.",null,"Its lack causes hypothyroidism.","Its lack causes Na&#8314; loss, not diabetes insipidus."]},
+{t:"Human Reproduction",q:"Leydig cells are stimulated to secrete androgens by",o:["FSH","LH","Prolactin","Oxytocin"],a:1,
+e:"LH acts on Leydig (interstitial) cells to produce androgens such as testosterone. FSH acts on Sertoli cells, which support spermiogenesis.",
+w:["Acts on Sertoli cells.",null,"Milk production.","Uterine contraction and milk ejection."]},
+{t:"Sexual Reproduction in Flowering Plants",q:"The water of a tender coconut is",o:["Cellular endosperm","Free-nuclear endosperm","Perisperm","Nucellus"],a:1,
+e:"Endosperm begins as free-nuclear (nuclei divide without cell walls). Coconut water is this free-nuclear endosperm; the white kernel around it is cellular endosperm.",
+w:["That is the white kernel.",null,"Persistent nucellus, as in black pepper and beet.","The nucellus is ovule tissue, not coconut water."]},
+{t:"Sexual Reproduction: Embryo Sac",q:"A typical mature angiosperm embryo sac is",o:["8-celled, 8-nucleate","7-celled, 8-nucleate","7-celled, 7-nucleate","8-celled, 7-nucleate"],a:1,
+e:"Three mitotic divisions give 8 nuclei: 3 antipodals, 2 synergids + 1 egg (the egg apparatus), and 1 large central cell holding 2 polar nuclei. So 7 cells, 8 nuclei.",
+w:["The central cell holds 2 nuclei, so there are only 7 cells.",null,"There are 2 polar nuclei, so 8 nuclei in total.","Impossible: fewer nuclei than cells."]},
+{t:"Principles of Inheritance",q:"The phenotypic ratio of a dihybrid test cross (AaBb &times; aabb) is",o:["9 : 3 : 3 : 1","1 : 1 : 1 : 1","3 : 1","1 : 2 : 1"],a:1,
+e:"AaBb makes 4 gamete types (AB, Ab, aB, ab) equally; aabb makes only ab. So offspring are AaBb, Aabb, aaBb, aabb in 1 : 1 : 1 : 1.",
+w:["Dihybrid F&#8322; (AaBb &times; AaBb).",null,"Monohybrid F&#8322;.","Incomplete dominance F&#8322;."]},
+{t:"Inheritance: Multiple Alleles",q:"How many genotypes are possible for the human ABO blood group?",o:["3","4","6","9"],a:2,
+e:"Three alleles (I&#7468;, I&#7470;, i) give n(n+1)/2 = 6 genotypes: I&#7468;I&#7468;, I&#7468;i, I&#7470;I&#7470;, I&#7470;i, I&#7468;I&#7470;, ii. These produce 4 phenotypes (A, B, AB, O). I&#7468; and I&#7470; are codominant.",
+w:["That is the number of alleles.","That is the number of phenotypes (blood groups).",null,"Overcounted (that is 3&sup2;)."]},
+{t:"Inheritance: Sex-linked Disorders",q:"A woman who is a carrier for haemophilia marries a normal man. What is expected among their children?",o:["All sons haemophilic","50% of sons haemophilic","All daughters haemophilic","No child affected"],a:1,
+e:"Mother is X&#7476;X&#688; (carrier), father is X&#7476;Y. Sons get Y from the father and either X from the mother, so 50% of sons are X&#688;Y (haemophilic). Daughters always get the normal X&#7476; from the father: none are affected, but 50% are carriers.",
+w:["The mother passes X&#688; to only half her sons.",null,"Daughters receive a normal X&#7476; from the father.","Half the sons are expected to be affected."]},
+{t:"Molecular Basis: DNA",q:"A double-stranded DNA has 20% adenine. The percentage of cytosine is",o:["20%","30%","40%","60%"],a:1,
+e:"Chargaff's rule: A = T and G = C. A + T = 40%, so G + C = 60%, and C = 30%.",
+w:["That is thymine (equal to A).",null,"That is A + T.","That is G + C combined."]},
+{t:"Molecular Basis: Lac Operon",q:"In the lac operon, the 'i' gene codes for",o:["&beta;-galactosidase","Permease","Repressor protein","Transacetylase"],a:2,
+e:"The i (regulator) gene makes the repressor, which binds the operator and blocks transcription. Lactose (allolactose) is the inducer that inactivates the repressor. Structural genes: z = &beta;-galactosidase, y = permease, a = transacetylase.",
+w:["Coded by the z gene.","Coded by the y gene.",null,"Coded by the a gene."]},
+{t:"Molecular Basis: Transcription",q:"In eukaryotes, the precursor of mRNA (hnRNA) is transcribed by",o:["RNA polymerase I","RNA polymerase II","RNA polymerase III","DNA polymerase III"],a:1,
+e:"RNA pol I: rRNAs (28S, 18S, 5.8S). RNA pol II: hnRNA, the mRNA precursor. RNA pol III: tRNA, 5S rRNA and snRNAs.",
+w:["Makes rRNAs.",null,"Makes tRNA, 5S rRNA and snRNAs.","A prokaryotic DNA replication enzyme."]},
+{t:"Evolution: Hardy-Weinberg",q:"In a population in Hardy-Weinberg equilibrium, the recessive allele frequency is 0.4. The frequency of heterozygotes is",o:["0.16","0.36","0.48","0.24"],a:2,
+e:"q = 0.4, so p = 0.6. Heterozygotes = 2pq = 2 &times; 0.6 &times; 0.4 = 0.48.",
+w:["That is q&sup2; (homozygous recessive).","That is p&sup2; (homozygous dominant).",null,"That is pq. You forgot the 2."]},
+{t:"Biotechnology: PCR",q:"The thermostable DNA polymerase used in PCR is obtained from",o:["Escherichia coli","Thermus aquaticus","Agrobacterium tumefaciens","Bacillus thuringiensis"],a:1,
+e:"Taq polymerase comes from the hot-spring bacterium Thermus aquaticus, so it survives the high-temperature denaturation step of every PCR cycle.",
+w:["A common cloning host; its polymerase is not heat stable.",null,"Source of the Ti plasmid used to transform plants.","Source of the Bt (cry) toxin genes."]},
+{t:"Ecosystem: Ecological Pyramids",q:"Which ecological pyramid is ALWAYS upright?",o:["Pyramid of numbers","Pyramid of biomass","Pyramid of energy","All of these"],a:2,
+e:"Energy is lost at every trophic level (only about 10% passes on), so each higher level always has less. Numbers can be inverted (one tree, many insects); biomass can be inverted in the sea (phytoplankton less than zooplankton).",
+w:["Inverted in a tree ecosystem.","Inverted in aquatic ecosystems.",null,"Only the energy pyramid is always upright."]}
+]}
+};
+
+const KEY = "neet27-bank-v1";
+const ORDER = ["phy","chem","bio"];
+const L = ["A","B","C","D"];
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e) { st = null; }
+if (!st || !st.ans) st = {cur:"phy", idx:{phy:0,chem:0,bio:0}, ans:{phy:{},chem:{},bio:{}}, view:{}};
+st.view = st.view || {};
+let showAll = false, justPicked = null;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+
+function score(s){
+  const qs = BANK[s].qs, a = st.ans[s]; let c=0,w=0;
+  for (const k in a){ if (a[k]===qs[k].a) c++; else w++; }
+  return {c, w, n: c+w, marks: 4*c - w, total: qs.length};
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = ORDER.map(s => {
+    const sc = score(s);
+    return `<button class="tab ${st.cur===s?"on":""}" data-s="${s}"><span class="dot"></span>${BANK[s].name}<span class="cnt">${sc.n}/${sc.total}</span></button>`;
+  }).join("");
+  let t=0; ORDER.forEach(s => t += score(s).marks);
+  document.getElementById("totalMarks").textContent = `${t} / 360`;
+}
+
+function renderQ(){
+  const s = st.cur, qs = BANK[s].qs, i = st.idx[s], q = qs[i];
+  const ch = st.ans[s][i], done = ch !== undefined, right = ch === q.a;
+  const answeredCount = Object.keys(st.ans[s]).length;
+  let opts = q.o.map((o,k) => {
+    let cls = "opt";
+    if (done){
+      cls += " locked";
+      if (k === q.a) cls += " correct";
+      else if (k === ch) cls += " wrong";
+      else cls += " dim";
+      if (k === ch && justPicked === i) cls += " picked";
+      if ((k === ch && !right) || (showAll && q.w[k])) cls += " shownote";
+    }
+    const note = q.w[k] ? `<div class="note"><b>Why not ${L[k]}:</b> <span>${q.w[k]}</span></div>` : "";
+    return `<button class="${cls}" data-k="${k}" ${done?'tabindex="-1"':""}><div class="opt-row"><span class="bub">${L[k]}</span><span class="otext">${o}</span></div>${note}</button>`;
+  }).join("");
+
+  let fb = "";
+  if (done){
+    fb = right
+      ? `<div class="fb ok"><h3>Correct. <span class="mk">+4</span></h3><p class="ex"><span class="lab">Why it works</span>${q.e}</p>
+         <button class="linkbtn" id="toggleAll">${showAll?"Hide":"Show"} why the other options are wrong</button></div>`
+      : `<div class="fb bad"><h3>Not quite. <span class="mk">&minus;1</span></h3>
+         <p class="ans">Correct answer: ${L[q.a]}) ${q.o[q.a]}</p>
+         <p class="ex"><span class="lab">Explanation</span>${q.e}</p>
+         <button class="linkbtn" id="toggleAll">${showAll?"Hide":"Show"} notes on every option</button></div>`;
+  }
+
+  const last = i === qs.length-1;
+  document.getElementById("main").innerHTML = `
+    <div class="qhead"><span class="qno">QUESTION <b>${String(i+1).padStart(2,"0")}</b> / ${qs.length}</span><span class="chip">${q.t}</span></div>
+    <div class="bar"><i style="width:${answeredCount/qs.length*100}%"></i></div>
+    <p class="stem">${q.q}</p>
+    <div class="opts">${opts}</div>
+    ${fb}
+    <div class="nav">
+      <button class="btn" id="prev" ${i===0?"disabled":""}>&larr; Previous</button>
+      <button class="btn primary" id="next">${last ? "See results" : "Next &rarr;"}</button>
+    </div>
+    <p class="hint">Keys: A-D or 1-4 to answer &middot; &larr; &rarr; to move &middot; Enter for next</p>`;
+  justPicked = null;
+}
+
+function renderSummary(){
+  const s = st.cur, qs = BANK[s].qs, sc = score(s);
+  const acc = sc.n ? Math.round(sc.c/sc.n*100) : 0;
+  const wrong = qs.map((q,i)=>({q,i})).filter(x => st.ans[s][x.i]!==undefined && st.ans[s][x.i]!==x.q.a);
+  const skipped = qs.length - sc.n;
+  let verdict = acc>=85 ? "Exam-ready on these concepts." : acc>=65 ? "Solid base. Clean up the red ones below." : "These are core NEET concepts. Revisit the NCERT sections for the topics below.";
+  document.getElementById("main").innerHTML = `
+    <div class="summary">
+      <span class="chip">${BANK[s].name} section</span>
+      <h2 style="margin-top:12px">${verdict}</h2>
+      <div class="big">${sc.marks} <span style="font-size:20px;color:var(--muted)">/ ${qs.length*4}</span></div>
+      <p>${sc.c} correct &middot; ${sc.w} wrong &middot; ${skipped} unanswered &middot; ${acc}% accuracy</p>
+      ${wrong.length ? `<div class="ptitle">Topics to revise (tap to review)</div>
+        <ul class="weak">${wrong.map(x=>`<li data-i="${x.i}">${x.q.t}<b>Q${x.i+1}</b></li>`).join("")}</ul>` : `<p>No mistakes in this section. Try the next subject.</p>`}
+      <div class="row">
+        ${wrong.length ? `<button class="btn primary" id="retryWrong">Reattempt the ${wrong.length} wrong</button>` : ""}
+        ${skipped ? `<button class="btn" id="gotoSkip">Go to unanswered</button>` : ""}
+        <button class="btn" id="backQ">Back to questions</button>
+      </div>
+    </div>`;
+}
+
+function renderSide(){
+  const s = st.cur, qs = BANK[s].qs, sc = score(s), i = st.idx[s];
+  const acc = sc.n ? Math.round(sc.c/sc.n*100) : 0;
+  const cells = qs.map((q,k) => {
+    const a = st.ans[s][k];
+    let c = "pc"; if (a!==undefined) c += a===q.a ? " c" : " w";
+    if (k===i && !st.view[s]) c += " cur";
+    return `<button class="${c}" data-i="${k}">${k+1}</button>`;
+  }).join("");
+  document.getElementById("side").innerHTML = `
+    <div class="stats">
+      <div class="stat big"><b>${sc.marks}</b><span>${BANK[s].name} marks (out of ${qs.length*4})</span></div>
+      <div class="stat"><b>${sc.n}/${qs.length}</b><span>Attempted</span></div>
+      <div class="stat"><b>${acc}%</b><span>Accuracy</span></div>
+    </div>
+    <div class="ptitle">Question palette</div>
+    <div class="palette">${cells}</div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="background:#fff;border:1px solid var(--line)"></i>Not done</span></div>
+    <div class="side-btns">
+      <button class="btn" id="sumBtn">Section results</button>
+      <button class="btn" id="resetBtn">Reset ${BANK[s].name}</button>
+    </div>`;
+}
+
+function render(){
+  document.body.className = st.cur;
+  renderTabs();
+  st.view[st.cur] ? renderSummary() : renderQ();
+  renderSide();
+  save();
+}
+
+function pick(k){
+  const s = st.cur, i = st.idx[s];
+  if (st.view[s] || st.ans[s][i] !== undefined) return;
+  st.ans[s][i] = k; justPicked = i; showAll = false; render();
+}
+function go(d){
+  const s = st.cur, n = BANK[s].qs.length;
+  if (st.view[s]) return;
+  if (d > 0 && st.idx[s] === n-1){ st.view[s] = true; render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const ni = st.idx[s] + d; if (ni < 0 || ni >= n) return;
+  st.idx[s] = ni; showAll = false; render();
+}
+function jump(i){ st.idx[st.cur] = i; st.view[st.cur] = false; showAll = false; render(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, li"); if (!t) return;
+  if (t.classList.contains("tab")){ st.cur = t.dataset.s; showAll = false; render(); return; }
+  if (t.classList.contains("opt")){ pick(+t.dataset.k); return; }
+  if (t.classList.contains("pc")){ jump(+t.dataset.i); return; }
+  if (t.matches(".weak li")){ jump(+t.dataset.i); return; }
+  switch (t.id){
+    case "prev": go(-1); break;
+    case "next": go(1); break;
+    case "toggleAll": showAll = !showAll; render(); break;
+    case "sumBtn": st.view[st.cur] = true; render(); break;
+    case "backQ": st.view[st.cur] = false; render(); break;
+    case "gotoSkip": {
+      const s = st.cur, k = BANK[s].qs.findIndex((q,i)=>st.ans[s][i]===undefined);
+      if (k >= 0) jump(k); break;
+    }
+    case "retryWrong": {
+      const s = st.cur, qs = BANK[s].qs; let first = -1;
+      qs.forEach((q,i)=>{ if (st.ans[s][i]!==undefined && st.ans[s][i]!==q.a){ delete st.ans[s][i]; if (first<0) first=i; } });
+      if (first >= 0) jump(first); break;
+    }
+    case "resetBtn":
+      if (confirm(`Clear all ${BANK[st.cur].name} answers?`)){ st.ans[st.cur] = {}; st.idx[st.cur] = 0; st.view[st.cur] = false; render(); }
+      break;
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const map = {a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if (k in map){ pick(map[k]); }
+  else if (e.key === "ArrowRight" || e.key === "Enter"){ e.preventDefault(); go(1); }
+  else if (e.key === "ArrowLeft"){ go(-1); }
+});
+
+render();
+</script>
+</body>
+</html>
